@@ -1,12 +1,12 @@
 name: Build index.html with title badge
 
 on:
-
   push:
     paths:
       - '*.html'
       - '!index.html'
-　workflow_dispatch : null
+  workflow_dispatch:
+
 permissions:
   contents: write
 
@@ -30,7 +30,6 @@ jobs:
           if not candidates:
               raise SystemExit("No source .html found")
 
-          # 一番最近更新されたHTMLを対象にする
           candidates.sort(key=lambda p: pathlib.Path(p).stat().st_mtime, reverse=True)
           src_path = pathlib.Path(candidates[0])
           content = src_path.read_text(encoding="utf-8", errors="replace")
