@@ -6,7 +6,7 @@ on:
     paths:
       - '*.html'
       - '!index.html'
-　workflow_dispatch:
+　workflow_dispatch : null
 permissions:
   contents: write
 
