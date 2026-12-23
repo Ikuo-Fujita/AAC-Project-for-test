@@ -1,6 +1,7 @@
 name: Build index.html with title badge
 
 on:
+workflow_dispatch:
   push:
     paths:
       - '*.html'
